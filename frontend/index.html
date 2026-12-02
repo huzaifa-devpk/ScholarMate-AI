@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarMate AI — Scholarship Discovery &amp; Application Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#dashboard" class="brand" data-go-view="dashboard" aria-label="ScholarMate AI Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="11" fill="#0F2744" stroke="#14B8A6" stroke-width="1.5"/>
+            <!-- Open book base -->
+            <path d="M11 29.5C14.5 27.8 18.5 28 22 30C25.5 28 29.5 27.8 33 29.5V34C29.5 32.4 25.5 32.6 22 34.5C18.5 32.6 14.5 32.4 11 34V29.5Z" fill="#CCFBF1" opacity="0.92"/>
+            <!-- Graduation cap -->
+            <path d="M22 10L34 15.8L22 21.6L10 15.8L22 10Z" fill="#14B8A6"/>
+            <path d="M15 18.7V24.2C15 25.9 18.1 27.5 22 27.5C25.9 27.5 29 25.9 29 24.2V18.7L22 22.1L15 18.7Z" fill="#FFFFFF"/>
+            <path d="M32.5 16.6V23.2" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="32.5" cy="24.2" r="1.4" fill="#5EEAD4"/>
+            <!-- AI sparkle -->
+            <path d="M35.5 7.5L36.4 9.8L38.7 10.7L36.4 11.6L35.5 13.9L34.6 11.6L32.3 10.7L34.6 9.8L35.5 7.5Z" fill="#5EEAD4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ScholarMate <span class="brand-ai">AI</span></span>
+          <span class="brand-tag">Pakistan Scholarship Assistant</span>
+        </span>
+      </a>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-view="finder">Find Scholarships</button>
+        <button type="button" class="nav-btn" data-view="profile">My Profile</button>
+        <button type="button" class="nav-btn" data-view="assistant">Application Assistant</button>
+      </nav>
+
+      <div class="nav-status" aria-live="polite">
+        <span id="ai-mode-badge" class="badge badge-nav">Checking backend...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <div class="privacy-strip" role="note">
+      <span class="badge badge-demo">Sample / Demo Dataset</span>
+      <p>
+        <strong>Privacy Guard:</strong> Never enter CNIC numbers, passwords, or bank details. All scholarships shown are clearly labelled demo records—always verify official portals before applying.
+      </p>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-panel" aria-labelledby="dash-welcome-title">
+      <div class="hero-card">
+        <div>
+          <span class="eyebrow-pill">DevFest Pakistan 2026 Buildathon</span>
+          <h1 id="dash-welcome-title">Welcome to ScholarMate AI</h1>
+          <p id="dash-welcome-subtitle" class="hero-subtitle">
+            Complete your student profile to unlock personalized eligibility checks and tailored scholarship matches.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-teal" data-go-view="finder">Find Scholarships</button>
+          <button type="button" class="btn btn-outline-light" data-go-view="profile">My Profile</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">Profile Completion</span>
+          <div class="kpi-value-row">
+            <strong id="dash-completion-pct" class="kpi-value">0%</strong>
+            <button type="button" class="text-link" data-go-view="profile">Update Profile</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="dash-completion-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="dash-completion-note" class="muted">Save your profile for accurate matching.</p>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Matching Scholarships</span>
+          <div class="kpi-value-row">
+            <strong id="dash-match-count" class="kpi-value">0</strong>
+            <span class="badge badge-teal-soft">Eligible or Pending Info</span>
+          </div>
+          <p id="dash-match-note" class="muted">Based on deterministic rules across curated demo records.</p>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Eligible Right Now</span>
+          <div class="kpi-value-row">
+            <strong id="dash-eligible-count" class="kpi-value">0</strong>
+            <span id="dash-total-count" class="badge badge-neutral">of 0 curated</span>
+          </div>
+          <p class="muted">All criteria verified without assumptions.</p>
+        </article>
+      </div>
+
+      <div class="dashboard-split">
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>Recommended Scholarships</h2>
+              <p class="muted">Top prioritized matches for your saved student profile.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-go-view="finder">View All Matches</button>
+          </div>
+          <div id="dash-recommended-list" class="recommended-list">
+            <p class="empty-state">Loading recommended scholarships...</p>
+          </div>
+        </section>
+
+        <aside class="card quick-actions-card">
+          <h2>Quick Actions</h2>
+          <p class="muted">Jump directly to any ScholarMate AI workspace.</p>
+          <div class="quick-links">
+            <button type="button" class="quick-link-tile" data-go-view="finder">
+              <strong>Find Scholarships</strong>
+              <span>Filter curated programs &amp; inspect eligibility rules</span>
+            </button>
+            <button type="button" class="quick-link-tile" data-go-view="assistant">
+              <strong>Application Assistant</strong>
+              <span>Generate checklists &amp; edit personal statements</span>
+            </button>
+            <button type="button" class="quick-link-tile" data-go-view="profile">
+              <strong>My Profile</strong>
+              <span>Edit academic marks, city &amp; scholarship interests</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FIND SCHOLARSHIPS -->
+    <section id="view-finder" class="view-panel hidden" aria-labelledby="finder-heading">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h1 id="finder-heading" class="page-title">Find Scholarships</h1>
+            <p id="ai-notice" class="muted">Matching curated demo scholarships against your saved profile.</p>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-secondary" data-go-view="profile">Edit Profile</button>
+            <button type="button" id="finder-refresh-btn" class="btn btn-primary">Re-check Matches</button>
+          </div>
+        </div>
+
+        <div id="finder-profile-summary" class="profile-strip"></div>
+
+        <div class="finder-toolbar">
+          <div class="field">
+            <label for="finder-search-input">Search Scholarships</label>
+            <input type="text" id="finder-search-input" placeholder="Search by title, city, STEM, Sindh, PhD..." />
+          </div>
+          <div class="field">
+            <label for="finder-type-filter">Filter by Category</label>
+            <select id="finder-type-filter">
+              <option value="all">All Categories</option>
+              <option value="merit">Merit-Based</option>
+              <option value="need">Need-Based</option>
+              <option value="stem">STEM &amp; Tech</option>
+              <option value="research">Research / Graduate</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="missing-questions-box" class="missing-box hidden" aria-live="polite">
+        <h3>Missing Profile Details Needed</h3>
+        <p class="muted">Our Eligibility Agent does not assume missing details. Complete these in My Profile for exact results:</p>
+        <ul id="missing-questions-list"></ul>
+      </div>
+
+      <div id="matches-container" class="matches-grid">
+        <p class="empty-state">Loading scholarships...</p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MY PROFILE -->
+    <section id="view-profile" class="view-panel hidden" aria-labelledby="profile-heading">
+      <div class="profile-layout">
+        <!-- Profile Summary Card -->
+        <aside class="card profile-summary-card" aria-label="Profile Summary Card">
+          <div class="summary-top">
+            <div id="summary-avatar" class="avatar-circle" aria-hidden="true">SM</div>
+            <div>
+              <h2 id="summary-name">Guest Student</h2>
+              <p id="summary-meta" class="muted">Profile not saved yet</p>
+            </div>
+          </div>
+
+          <div class="completion-widget">
+            <div class="completion-header">
+              <span>Profile Completion</span>
+              <strong id="profile-completion-badge">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="profile-completion-bar-profile" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <dl class="summary-details">
+            <div><dt>Education Level</dt><dd id="summary-edu">Not set</dd></div>
+            <div><dt>Degree / Program</dt><dd id="summary-program">Not set</dd></div>
+            <div><dt>University / College</dt><dd id="summary-university">Not set</dd></div>
+            <div><dt>CGPA / Marks</dt><dd id="summary-score">Not set</dd></div>
+            <div><dt>City</dt><dd id="summary-city">Not set</dd></div>
+            <div><dt>Email</dt><dd id="summary-email">Optional</dd></div>
+          </dl>
+
+          <div class="summary-interests-wrap">
+            <span class="summary-subhead">Scholarship Interests</span>
+            <div id="summary-interests" class="interest-tags">
+              <span class="muted">None selected</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" id="edit-profile-btn" class="btn btn-primary">Edit Profile</button>
+            <button type="button" id="load-sample-btn" class="btn btn-secondary">Load Sample</button>
+            <button type="button" id="clear-profile-btn" class="btn btn-ghost">Reset</button>
+          </div>
+        </aside>
+
+        <!-- Profile Form -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h1 id="profile-heading" class="page-title">My Student Profile</h1>
+              <p class="muted">Saved locally in your browser (localStorage). Never enter CNIC or passwords.</p>
+            </div>
+            <span id="profile-edit-state" class="badge badge-teal-soft">Editing</span>
+          </div>
+
+          <form id="profile-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="full_name">Full Name <span class="req">*</span></label>
+              <input type="text" id="full_name" name="full_name" placeholder="e.g., Ayesha Khan" />
+              <span id="err-full_name" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email (Optional)</label>
+              <input type="email" id="email" name="email" placeholder="e.g., ayesha@university.edu.pk" />
+              <span id="err-email" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="education_level">Education Level <span class="req">*</span></label>
+              <select id="education_level" name="education_level">
+                <option value="">-- Select level --</option>
+                <option value="intermediate">Intermediate / HSSC / FSc / ICS</option>
+                <option value="undergraduate">Undergraduate / BS / BE / BA</option>
+                <option value="masters">Master's / MS / MPhil</option>
+                <option value="phd">PhD / Doctoral</option>
+              </select>
+              <span id="err-education_level" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="degree_program">Degree / Program <span class="req">*</span></label>
+              <input type="text" id="degree_program" name="degree_program" placeholder="e.g., BS Computer Science" />
+              <span id="err-degree_program" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="university">University / College <span class="req">*</span></label>
+              <input type="text" id="university" name="university" placeholder="e.g., Punjab University, NUST, FAST" />
+              <span id="err-university" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="city">City in Pakistan <span class="req">*</span></label>
+              <input type="text" id="city" name="city" placeholder="e.g., Lahore, Karachi, Islamabad" />
+              <span id="err-city" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="cgpa">CGPA (0.00 - 4.00)</label>
+              <input type="number" id="cgpa" name="cgpa" min="0" max="4" step="0.01" placeholder="e.g., 3.55" />
+            </div>
+
+            <div class="field">
+              <label for="marks_percentage">Or Percentage Marks (0 - 100%)</label>
+              <input type="number" id="marks_percentage" name="marks_percentage" min="0" max="100" step="0.1" placeholder="e.g., 84.0" />
+            </div>
+            <div class="field field-full">
+              <span id="err-score" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field field-full">
+              <label>Scholarship Interests <span class="req">*</span></label>
+              <div class="interest-checkboxes">
+                <label class="chip-check"><input type="checkbox" name="scholarship_interests" value="merit" /><span>Merit-Based</span></label>
+                <label class="chip-check"><input type="checkbox" name="scholarship_interests" value="need" /><span>Need-Based</span></label>
+                <label class="chip-check"><input type="checkbox" name="scholarship_interests" value="stem" /><span>STEM &amp; Tech</span></label>
+                <label class="chip-check"><input type="checkbox" name="scholarship_interests" value="research" /><span>Research / Graduate</span></label>
+              </div>
+              <span id="err-interests" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="has_need_context">Financial Need Statement Readiness</label>
+              <select id="has_need_context" name="has_need_context">
+                <option value="">Ask me per scholarship</option>
+                <option value="true">Yes, consider need-based awards</option>
+                <option value="false">No, merit / STEM / research only</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="career_goal">Academic / Career Goal</label>
+              <input type="text" id="career_goal" name="career_goal" placeholder="e.g., AI tools for Pakistani education" />
+            </div>
+
+            <div class="form-actions field-full">
+              <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Profile</button>
+              <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel</button>
+              <span id="profile-save-status" class="status-msg" role="status"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 4: APPLICATION ASSISTANT -->
+    <section id="view-assistant" class="view-panel hidden" aria-labelledby="assistant-heading">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h1 id="assistant-heading" class="page-title">Application Assistant</h1>
+            <p id="assistant-subtitle" class="muted">
+              Select any curated demo scholarship to generate a personalized checklist and editable personal statement.
+            </p>
+          </div>
+          <span id="assistant-mode-badge" class="badge badge-neutral">Mock AI Ready</span>
+        </div>
+
+        <div class="assistant-picker">
+          <div class="field">
+            <label for="assistant-scholarship-select">Choose Scholarship</label>
+            <select id="assistant-scholarship-select"></select>
+          </div>
+          <button type="button" id="generate-assistant-btn" class="btn btn-primary">Generate Checklist &amp; Draft</button>
+        </div>
+      </div>
+
+      <div id="assistant-content" class="card assistant-grid hidden">
+        <div>
+          <h3>Personalized Application Checklist</h3>
+          <p id="checklist-progress" class="muted"></p>
+          <ul id="checklist-items" class="checklist"></ul>
+
+          <h3>Guidance &amp; Reminders</h3>
+          <ul id="assistant-notes" class="notes-list"></ul>
+        </div>
+
+        <div class="draft-panel">
+          <div class="draft-header">
+            <h3>Editable Personal Statement Draft</h3>
+            <span id="draft-word-count" class="muted">0 words</span>
+          </div>
+          <textarea id="statement-editor" rows="14" aria-label="Editable Personal Statement Draft"></textarea>
+          <div class="draft-actions">
+            <button type="button" id="copy-draft-btn" class="btn btn-secondary">Copy Draft</button>
+            <button type="button" id="download-draft-btn" class="btn btn-ghost">Download .txt</button>
+            <span id="draft-feedback" class="muted" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>ScholarMate AI &middot; DevFest Pakistan 2026 Buildathon &middot; Backend-only credentials &middot; Demo records explicitly labelled.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

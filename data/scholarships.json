@@ -1,0 +1,186 @@
+[
+  {
+    "id": "demo-hec-ug-merit",
+    "name": "[DEMO] National Undergraduate Merit & Talent Scholarship",
+    "provider": "Demo Higher Education Council (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "merit",
+    "education_levels": ["undergraduate"],
+    "eligible_programs": ["any"],
+    "min_cgpa": 3.2,
+    "min_marks_percent": 75.0,
+    "eligible_cities": ["All Pakistan"],
+    "requires_need_statement": false,
+    "deadline": "2026-07-15 (Demo Deadline)",
+    "award_summary": "Demo full tuition waiver plus monthly stipend for high-achieving undergraduate students.",
+    "eligibility_summary": "Undergraduate students across Pakistan with CGPA >= 3.2/4.0 or FSc/Intermediate marks >= 75%.",
+    "required_documents": [
+      "Academic transcripts / HSSC result card",
+      "University enrollment or admission offer letter",
+      "Two academic recommendation letters",
+      "Personal statement (500 words)"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/national-undergrad-merit"
+    }
+  },
+  {
+    "id": "demo-punjab-need-support",
+    "name": "[DEMO] Provincial Need-Based Higher Education Grant",
+    "provider": "Demo Provincial Educational Endowment (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "need",
+    "education_levels": ["intermediate", "undergraduate"],
+    "eligible_programs": ["any"],
+    "min_cgpa": 2.5,
+    "min_marks_percent": 60.0,
+    "eligible_cities": [
+      "Lahore",
+      "Multan",
+      "Faisalabad",
+      "Rawalpindi",
+      "Bahawalpur",
+      "Gujranwala",
+      "Sialkot"
+    ],
+    "requires_need_statement": true,
+    "deadline": "2026-08-10 (Demo Deadline)",
+    "award_summary": "Demo tuition and hostel fee support for financially deserving students in listed cities.",
+    "eligibility_summary": "Intermediate or Undergraduate students in listed Punjab cities with >= 60% marks (or >= 2.5 CGPA) and demonstrated financial need.",
+    "required_documents": [
+      "Latest academic mark sheet / transcript",
+      "Bona fide student certificate",
+      "Family income declaration form (submitted via university financial aid office)",
+      "Statement of financial need and academic goals"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/provincial-need-grant"
+    }
+  },
+  {
+    "id": "demo-pk-stem-tech",
+    "name": "[DEMO] Pakistan STEM & Computing Innovators Fellowship",
+    "provider": "Demo Digital Innovation Foundation (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "stem",
+    "education_levels": ["undergraduate", "masters"],
+    "eligible_programs": [
+      "computer science",
+      "software engineering",
+      "data science",
+      "artificial intelligence",
+      "electrical engineering",
+      "information technology"
+    ],
+    "min_cgpa": 3.0,
+    "min_marks_percent": 70.0,
+    "eligible_cities": ["All Pakistan"],
+    "requires_need_statement": false,
+    "deadline": "2026-06-30 (Demo Deadline)",
+    "award_summary": "Demo tuition grant, cloud compute credits, and industry mentorship for computing & engineering students.",
+    "eligibility_summary": "Undergraduate or Master's students in CS, Software Engineering, AI, Data Science, IT, or EE across Pakistan with CGPA >= 3.0 or >= 70% marks.",
+    "required_documents": [
+      "University transcript",
+      "CV / project portfolio link (GitHub or academic projects)",
+      "Faculty endorsement note",
+      "Personal statement describing a technical problem you want to solve"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/pk-stem-innovators"
+    }
+  },
+  {
+    "id": "demo-karachi-sindh-research",
+    "name": "[DEMO] Sindh Graduate Research & Policy Scholarship",
+    "provider": "Demo Sindh Academic Trust (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "research",
+    "education_levels": ["masters", "phd"],
+    "eligible_programs": [
+      "computer science",
+      "economics",
+      "public policy",
+      "environmental science",
+      "biotechnology",
+      "engineering"
+    ],
+    "min_cgpa": 3.3,
+    "min_marks_percent": 75.0,
+    "eligible_cities": ["Karachi", "Hyderabad", "Sukkur", "Jamshoro"],
+    "requires_need_statement": false,
+    "deadline": "2026-09-01 (Demo Deadline)",
+    "award_summary": "Demo research stipend and conference travel allowance for MS/MPhil and PhD scholars.",
+    "eligibility_summary": "Master's or PhD students in listed Sindh cities within eligible fields with CGPA >= 3.3/4.0.",
+    "required_documents": [
+      "Undergraduate/Master's degree transcripts",
+      "Research synopsis (1-2 pages)",
+      "Supervisor acceptance or nomination letter",
+      "Statement of research purpose"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/sindh-graduate-research"
+    }
+  },
+  {
+    "id": "demo-isb-intermediate-bridge",
+    "name": "[DEMO] Capital & Northern Regions First-Year Bridge Award",
+    "provider": "Demo Youth Education Alliance (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "need",
+    "education_levels": ["intermediate"],
+    "eligible_programs": ["any"],
+    "min_cgpa": null,
+    "min_marks_percent": 65.0,
+    "eligible_cities": ["Islamabad", "Rawalpindi", "Peshawar", "Abbottabad", "Quetta"],
+    "requires_need_statement": true,
+    "deadline": "2026-07-25 (Demo Deadline)",
+    "award_summary": "Demo textbook allowance, college fee waiver, and university prep mentoring for HSSC students.",
+    "eligibility_summary": "Intermediate (HSSC) students in Islamabad, Rawalpindi, Peshawar, Abbottabad, or Quetta with >= 65% Matric/Part-I marks and financial need.",
+    "required_documents": [
+      "Matriculation / HSSC Part-I result card",
+      "College enrollment verification",
+      "Financial need summary",
+      "Short personal motivation letter"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/northern-bridge-award"
+    }
+  },
+  {
+    "id": "demo-national-phd-fellowship",
+    "name": "[DEMO] National Doctoral Research Excellence Fellowship",
+    "provider": "Demo National Science Endowment (Sample Provider)",
+    "is_demo": true,
+    "demo_label": "SAMPLE / DEMO RECORD — Illustrative Data Only",
+    "scholarship_type": "research",
+    "education_levels": ["phd"],
+    "eligible_programs": ["any"],
+    "min_cgpa": 3.5,
+    "min_marks_percent": null,
+    "eligible_cities": ["All Pakistan"],
+    "requires_need_statement": false,
+    "deadline": "2026-09-20 (Demo Deadline)",
+    "award_summary": "Demo full doctoral tuition, lab grant, and living stipend at recognized Pakistani universities.",
+    "eligibility_summary": "PhD candidates across Pakistan in any discipline with MS/MPhil CGPA >= 3.5/4.0.",
+    "required_documents": [
+      "MS/MPhil transcript and degree certificate",
+      "Detailed PhD research proposal",
+      "Two academic referee letters",
+      "Personal statement and career research plan"
+    ],
+    "source": {
+      "label": "Sample Demo Dataset (Verify official portal before applying)",
+      "url": "https://example.org/demo/national-phd-fellowship"
+    }
+  }
+]
