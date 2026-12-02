@@ -243,3 +243,9 @@ Run the unit test suite with Pytest from the project root:
 ## DevFest Pakistan 2026 Buildathon — Agents of Change
 
 Built for **DevFest Pakistan 2026 Buildathon — Agents of Change** to help Pakistani students discover relevant scholarships transparently, understand eligibility without guesswork, and prepare stronger applications safely.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
