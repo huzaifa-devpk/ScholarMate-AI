@@ -218,7 +218,10 @@ Run the unit test suite with Pytest from the project root:
 - **Find Scholarships View:** `[Placeholder: docs/screenshots/find-scholarships.png — Category/keyword filters, deterministic eligibility breakdown, and DEMO badges]`
 - **My Profile View:** `[Placeholder: docs/screenshots/my-profile.png — Profile Summary Card, completion bar, Edit/Save controls, and validation]`
 - **Application Assistant View:** `[Placeholder: docs/screenshots/application-assistant.png — Interactive checklist and editable personal statement draft]`
-- <img width="1920" height="852" alt="5" src="https://github.com/user-attachments/assets/abbab58c-26f5-46db-b7a2-90a8a44af9d2" />
+ <img width="1920" height="852" alt="5" src="https://github.com/user-attachments/assets/abbab58c-26f5-46db-b7a2-90a8a44af9d2" />
+ 
+<img width="1906" height="832" alt="6" src="https://github.com/user-attachments/assets/5f309336-4593-47fb-a3d6-8f12bbb23ee8" />
+
 
 
 ---
