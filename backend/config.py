@@ -11,7 +11,18 @@ try:
 except ImportError:
     pass
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+def _resolve_base_dir() -> Path:
+    """Resolve project root reliably in both local and serverless runtimes."""
+    package_root = Path(__file__).resolve().parent.parent
+    if (package_root / "data" / "scholarships.json").exists():
+        return package_root
+    cwd = Path.cwd()
+    if (cwd / "data" / "scholarships.json").exists():
+        return cwd
+    return package_root
+
+
+BASE_DIR = _resolve_base_dir()
 
 
 @dataclass(frozen=True)

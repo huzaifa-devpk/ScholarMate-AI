@@ -1,2 +1,21 @@
+[project]
+name = "scholarmate-ai"
+version = "0.1.0"
+description = "AI scholarship discovery and application assistant for Pakistani students."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "google-genai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
