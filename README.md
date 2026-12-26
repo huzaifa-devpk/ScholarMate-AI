@@ -6,7 +6,7 @@
 ![AI Mode](https://img.shields.io/badge/Default%20AI%20Mode-Mock%20AI-F59E0B)
 ![DevFest Pakistan 2026](https://img.shields.io/badge/DevFest%20Pakistan%202026-Agents%20of%20Change-0D9488)
 
-**ScholarMate AI** is an AI-powered scholarship discovery, deterministic eligibility verification, and application drafting assistant built for Pakistani students for the **DevFest GDG 2026 Buildathon**.
+**ScholarMate AI** is an AI-powered scholarship discovery, deterministic eligibility verification, and application drafting assistant built for Pakistani students for the **DevFest GDG Live Pakistan 2026 Buildathon**.
 
 > **Important Transparency Notice:**
 > - By default, this repository runs in **Mock AI mode** (`SCHOLARMATE_AI_MODE=mock`) so anyone can test the full workflow locally without Google Cloud credentials.
